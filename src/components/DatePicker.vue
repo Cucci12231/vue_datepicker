@@ -15,7 +15,6 @@
         :placeholder="placeholder"
         :value="displayValue"
         readonly
-        style="pointer-events: none;"
       />
       <svg 
         v-if="hasValue"
@@ -52,20 +51,20 @@
       <div v-if="isOpen" class="picker-popup">
         <!-- 弹窗头部 -->
         <div class="popup-header">
-          <div class="popup-title">{{ selectionMode === 'single' ? '选择日期' : '选择日期范围' }}</div>
+          <div class="popup-title">{{ internalMode === 'single' ? '选择日期' : '选择日期范围' }}</div>
           
           <!-- 模式切换 -->
           <div class="mode-switcher">
             <button 
               class="mode-btn"
-              :class="{ 'active': selectionMode === 'single' }"
+              :class="{ 'active': internalMode === 'single' }"
               @click="switchMode('single')"
             >
               单选
             </button>
             <button 
               class="mode-btn"
-              :class="{ 'active': selectionMode === 'range' }"
+              :class="{ 'active': internalMode === 'range' }"
               @click="switchMode('range')"
             >
               范围
@@ -74,7 +73,7 @@
         </div>
 
         <!-- 已选择的日期显示（范围模式） -->
-        <div v-if="selectionMode === 'range'" class="selected-range-display">
+        <div v-if="internalMode === 'range'" class="selected-range-display">
           <div class="range-item start">
             <span class="range-label">开始日期</span>
             <span class="range-value">{{ startDateDisplay }}</span>
@@ -94,7 +93,7 @@
         <div class="calendar-container">
           <CalendarView
             v-model="internalValue"
-            :selectionMode="selectionMode"
+            :selectionMode="internalMode"
             :disablePast="disablePast"
             :minDate="minDate"
             :maxDate="maxDate"
