@@ -501,7 +501,6 @@ watch(() => props.initialDate, (newDate) => {
 .day-cell.disabled {
   color: #d9d9d9;
   cursor: not-allowed;
-  pointer-events: none;
 }
 
 .day-number {
